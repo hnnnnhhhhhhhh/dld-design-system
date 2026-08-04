@@ -1,0 +1,12 @@
+{
+  "name": "Easy Design",
+  "id": "easy-design",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "editorType": ["figma"],
+  "networkAccess": {
+    "allowedDomains": ["http://localhost:5173"],
+    "reasoning": "面板内嵌本地组件库画布（Vite dev server）"
+  }
+}

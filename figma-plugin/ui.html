@@ -1,0 +1,48 @@
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; font-family: "PingFang SC", sans-serif; }
+  #bar { height: 40px; display: flex; align-items: center; gap: 10px; padding: 0 12px; box-sizing: border-box; border-bottom: 1px solid rgba(22,24,35,0.08); background: #fff; }
+  #send { height: 28px; padding: 0 14px; border-radius: 14px; border: none; background: #FE2C55; color: #fff; font-size: 13px; cursor: pointer; }
+  #send:active { opacity: 0.85; }
+  #hint { font-size: 12px; color: rgba(22,24,35,0.6); }
+  #app { border: 0; width: 100%; height: calc(100% - 40px); display: block; }
+  #dead { display: none; padding: 40px 20px; font-size: 13px; color: rgba(22,24,35,0.75); line-height: 1.8; }
+</style>
+<div id="bar">
+  <button id="send">⬇ 送入画布</button>
+  <span id="hint">在 Figma 画布选中图层 → 点按钮，图会出现在下面的代码画布里，可拖到代码块上叠加对照</span>
+</div>
+<iframe id="app" src="http://localhost:5173/?embed=canvas"></iframe>
+<div id="dead">
+  连不上本地组件库。请先在终端启动 dev server：<br />
+  <code>cd "/Users/bytedance/UI demo/my-demo" &amp;&amp; npm run dev</code><br />
+  然后重新打开本插件。
+</div>
+<script>
+  var iframe = document.getElementById("app");
+
+  document.getElementById("send").onclick = function () {
+    parent.postMessage({ pluginMessage: { type: "export-selection" } }, "*");
+  };
+
+  // 双向接力：主线程的图层 PNG → 内嵌画布页；画布页的代码快照 → 主线程建图层
+  window.onmessage = function (e) {
+    var m = e.data && e.data.pluginMessage;
+    if (m && m.type === "design-png") {
+      iframe.contentWindow.postMessage({ type: "dld-design-png", name: m.name, bytes: m.bytes }, "*");
+      return;
+    }
+    if (e.data && e.data.type === "dld-code-png") {
+      parent.postMessage({ pluginMessage: e.data }, "*");
+    }
+  };
+
+  // dev server 没开时给出可读提示（iframe 加载失败没有跨域可读信号，用超时兜底）
+  var loaded = false;
+  iframe.onload = function () { loaded = true; };
+  setTimeout(function () {
+    if (!loaded) {
+      iframe.style.display = "none";
+      document.getElementById("dead").style.display = "block";
+    }
+  }, 5000);
+</script>

@@ -1,0 +1,55 @@
+/* 抖音美好体 Bold —— 用于品牌文字（抖音神店、心动榜 等）
+   ⚠️ 需要把 DouyinSansBold.ttf 放到 src/assets/fonts/ 下，此处才生效 */
+@font-face {
+  font-family: "Douyin Sans";
+  src: url("/fonts/DouyinSansBold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* MF YuanHei 造字工房元黑体 —— 新功能/筛选器特殊字体 */
+@font-face {
+  font-family: "MF YuanHei";
+  src: url("/fonts/yuanhei.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* 可交互组件的通用状态：hover 变深、按下回弹、禁用置灰 */
+.dld-interactive {
+  transition: filter 0.15s ease, opacity 0.15s ease, transform 0.05s ease;
+}
+.dld-interactive:hover:not(:disabled) {
+  filter: brightness(0.95);
+}
+.dld-interactive:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.dld-interactive:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Toast 加载 spinner 旋转 */
+@keyframes dld-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.dld-spin {
+  animation: dld-spin 0.9s linear infinite;
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  min-height: 100vh;
+}
